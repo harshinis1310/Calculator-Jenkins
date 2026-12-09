@@ -4,8 +4,8 @@ pipeline {
     
     // Use tools Name configured in Jenkins
     tools {
-        jdk 'JDK 25'
-        maven 'Maven-3.10'
+        jdk 'jdk25'
+        maven 'maven3'
     }
 
     environment {
@@ -41,15 +41,6 @@ pipeline {
             }
         }
   
-
-    stage('SonarQube Analysis') {
-            steps {
-                echo 'Starting SonarQube analysis'
-                withSonarQubeEnv('SonarQube-Local') {
-                    bat 'mvn sonar:sonar'
-                }
-            }
-        }
 
     stage('Docker Image Build') {
     steps {
